@@ -1,0 +1,17 @@
+file,bytes,sha256_16,treatment
+data/ablation_summary.csv,14543,0205e0b1c5813a64,copied
+data/ablation_all_folds.csv,29822,ac070ed0109cc6da,copied
+data/baseline_vs_full_audit.csv,4290,9271fbf0563da923,copied
+data/evaluation_protocol_by_fold.csv,14543,0205e0b1c5813a64,copied
+data/ecm_fit_metrics_fault.csv,8188,3d14d813bc257ba5,copied
+data/ecm_fit_metrics_test_normal.csv,21454,0766aa90a39ebce3,copied
+code/audit_window_scores.py,5066,0cd45de54f805e34,comments stripped
+code/check_baseline_precision.py,1000,dd267e5a2d2ccff7,comments stripped
+code/fold_dropout_sensitivity.py,3303,6b594e56926ed289,comments stripped
+code/physics_false_positive_probe.py,2724,4821f37cb3801fc9,comments stripped
+code/operating_point_probe.py,4421,a47f3790a8c492b4,comments stripped
+code/plot_recall60_curves.py,44069,ed149438b0eb956e,comments stripped
+code/figure_style.py,16682,40192b54f6692c9d,comments stripped
+code/build_latent_projection_rows.py,13456,b9b510520098101f,comments stripped
+code/export_window_embeddings.py,8560,bc4f2ad392aa1506,comments stripped
+code/analyse_channel_contribution.py,5642,94364cedee950465,comments stripped
