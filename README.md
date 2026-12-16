@@ -1,6 +1,6 @@
 # POMAE open release
 
-Supporting material for the manuscript *Physics-operator-guided multimodal autoencoder for interpretable early warning of lithium-ion battery thermal runaway* (under review).
+Supporting material for the manuscript *Physics-guided multimodal autoencoder for early warning of lithium-ion battery thermal runaway*.
 
 This package contains aggregate-level, reproducible material only: per-fold metrics, baseline comparisons, ECM fit summaries, and the analysis and plotting scripts that generate them. Raw battery records, model weights and per-window time series are not included; see below for access.
 
@@ -11,6 +11,7 @@ This package contains aggregate-level, reproducible material only: per-fold metr
 ├── README.md
 ├── LICENSE
 ├── MANIFEST.csv                     size and truncated sha256 of every file
+├── Source_Data.xlsx                 aggregate source data workbook (six data sheets + README)
 ├── data/
 │   ├── ablation_summary.csv         component ablation, four folds pooled
 │   ├── ablation_all_folds.csv       per-fold, per-configuration results
@@ -30,6 +31,10 @@ This package contains aggregate-level, reproducible material only: per-fold metr
     ├── export_window_embeddings.py      per-window embeddings export
     └── analyse_channel_contribution.py  channel contribution decomposition
 ```
+
+## Source Data
+
+`Source_Data.xlsx` bundles the six aggregate CSV files in `data/` into one workbook with a README sheet. It is the aggregate source-data workbook for the released metrics and figure panels. Raw records, per-window time series and model weights are not included; see below.
 
 ## Conventions
 
@@ -51,8 +56,8 @@ Python 3.10 with `numpy`, `pandas`, `scikit-learn`, `matplotlib` and `openpyxl`.
 
 ## Not included
 
-Raw charge–discharge, expansion-force and DEIS records, per-window time series, and model weights are not released because of size and data-agreement constraints; they are available from the corresponding author on request. CT and ultrasonic transmission data of the external thermal-abuse tests were acquired by a collaborating institution and are subject to a cooperation agreement.
+Raw charge–discharge, expansion-force and DEIS records, per-window time series, and model weights are not released because of size and data-agreement constraints; they are available from the corresponding author on reasonable request, subject to the data-sharing agreements of the participating institutions. CT and ultrasonic transmission data of the external thermal-abuse tests were acquired by a collaborating institution and are subject to a cooperation agreement.
 
 ## License and citation
 
-Code is released under the MIT License. Please cite the manuscript above when using this package.
+Code is released under the MIT License. Aggregate data are provided for research use; raw records remain subject to the data-sharing agreements described above. Please cite the manuscript above when using this package.
