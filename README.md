@@ -90,8 +90,8 @@ Python 3.10+ with `torch`, `numpy`, `pandas`, `scikit-learn`, `scipy`, `matplotl
 
 ## Data and code availability
 
-Aggregate data are public in `data/` and `Source_Data.xlsx`. Raw charge–discharge, expansion-force and DEIS records, per-window time series, and model weights are controlled by the College of Systems Engineering, National University of Defense Technology; they are available from the corresponding author upon reasonable request and are subject to institutional data-sharing agreements. CT and ultrasonic transmission data of the external thermal-abuse tests were acquired under a cooperation agreement and are controlled under the same conditions.
+Aggregate data are released in `data/` and `Source_Data.xlsx`. Raw battery records, per-window time series, model weights, and CT and ultrasonic transmission data are available from the College of Systems Engineering, National University of Defense Technology upon reasonable request.
 
 ## License and citation
 
-Code is released under the MIT License. Aggregate data are provided for research use; raw records remain subject to the data-sharing agreements described above. Please cite the manuscript above when using this package.
+Code is released under the MIT License. Aggregate data are provided for research use. Please cite the manuscript above when using this package.
