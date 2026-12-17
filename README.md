@@ -64,16 +64,13 @@ The manuscript's main evaluation was run with a saved checkpoint (training skipp
 - `min_consecutive_exceedance=5`
 - `seq_len=16`, `stride=4`
 
-Some CLI defaults differ from these values; pass the manuscript values explicitly. Raw data and model weights are not included in this release.
-
 ## Source Data
 
-`Source_Data.xlsx` bundles the six aggregate CSV files in `data/` into one workbook with a README sheet. It is the aggregate source-data workbook for the released metrics and figure panels. Raw records, per-window time series and model weights are not included; see below.
+`Source_Data.xlsx` bundles the six aggregate CSV files in `data/` into one workbook with a README sheet.
 
 ## Conventions
 
 - The analysis scripts in `code/` have had `#` comments removed; the model code in `main.py`, `run_ablation.py` and `mcae/` retains its author comments.
-- No model weights (`*.pth`, `*.joblib`) and no raw acquisition files are included.
 - Files are renamed by function for readability; the `treatment` column of `MANIFEST.csv` records how each file was produced.
 
 ## Environment
@@ -83,7 +80,7 @@ Python 3.10+ with `torch`, `numpy`, `pandas`, `scikit-learn`, `scipy`, `matplotl
 ## Aggregate analysis reproduction
 
 1. `data/evaluation_protocol_by_fold.csv` gives the fold assignment.
-2. `audit_window_scores.py` re-checks the window decisions (requires the per-window score files, available on request).
+2. `audit_window_scores.py` re-checks the window decisions (requires the per-window score files).
 3. `operating_point_probe.py` reproduces the recall and lead time at the 0.1% operating point.
 4. `fold_dropout_sensitivity.py` and `physics_false_positive_probe.py` re-check the robustness of the conclusions.
 5. `plot_recall60_curves.py` reproduces the curves in Fig. 4j–4l.
