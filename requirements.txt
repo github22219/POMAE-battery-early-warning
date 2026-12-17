@@ -1,0 +1,10 @@
+# Python 3.10+
+numpy
+pandas
+matplotlib
+scikit-learn
+scipy
+joblib
+tqdm
+openpyxl
+torch

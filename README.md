@@ -1,8 +1,8 @@
 # POMAE open release
 
-Supporting material for the manuscript *Physics-guided multimodal autoencoder for early warning of lithium-ion battery thermal runaway*.
+Supporting code and aggregate data for the manuscript *Physics-guided multimodal autoencoder for early warning of lithium-ion battery thermal runaway*.
 
-This package contains aggregate-level, reproducible material only: per-fold metrics, baseline comparisons, ECM fit summaries, and the analysis and plotting scripts that generate them. Raw battery records, model weights and per-window time series are not included; see below for access.
+This package contains the POMAE model code (`main.py`, `mcae/`), the ablation and baseline runner (`run_ablation.py`), the aggregate analysis and plotting scripts (`code/`), and the released aggregate data (`data/`, `Source_Data.xlsx`). Raw battery records, per-window time series, and model weights are not included; see "Data and code availability".
 
 ## Layout
 
@@ -11,7 +11,11 @@ This package contains aggregate-level, reproducible material only: per-fold metr
 ├── README.md
 ├── LICENSE
 ├── MANIFEST.csv                     size and truncated sha256 of every file
-├── Source_Data.xlsx                 aggregate source data workbook (six data sheets + README)
+├── requirements.txt
+├── main.py                          POMAE training, threshold calibration, evaluation, and inference
+├── run_ablation.py                  component-ablation and baseline experiments
+├── mcae/                            model, training, evaluation, physics, and analysis modules
+├── Source_Data.xlsx                 aggregate source-data workbook (six data sheets + README)
 ├── data/
 │   ├── ablation_summary.csv         component ablation, four folds pooled
 │   ├── ablation_all_folds.csv       per-fold, per-configuration results
@@ -32,21 +36,51 @@ This package contains aggregate-level, reproducible material only: per-fold metr
     └── analyse_channel_contribution.py  channel contribution decomposition
 ```
 
+## Model code and reproduction
+
+Install the Python dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Entry points:
+
+```bash
+python main.py --help
+python run_ablation.py --help
+```
+
+`main.py` trains POMAE, calibrates the normal-domain threshold, evaluates the model, and can run evaluation/inference from a saved checkpoint with `--saved_model_path`. `run_ablation.py` runs the component-ablation and baseline experiments. The aggregate analysis scripts are in `code/`.
+
+The manuscript's main evaluation was run with a saved checkpoint (training skipped) and used:
+
+- `normal_split_mode=temporal`
+- `tau_normal_val_quantile=0.9999`
+- `tau_safety_multiplier=1.0`
+- `tau_train_sigma=3.0`
+- `score_baseline_key=p95`
+- `score_mode=level`
+- `min_consecutive_exceedance=5`
+- `seq_len=16`, `stride=4`
+
+Some CLI defaults differ from these values; pass the manuscript values explicitly. Raw data and model weights are not included in this release.
+
 ## Source Data
 
 `Source_Data.xlsx` bundles the six aggregate CSV files in `data/` into one workbook with a README sheet. It is the aggregate source-data workbook for the released metrics and figure panels. Raw records, per-window time series and model weights are not included; see below.
 
 ## Conventions
 
-- All scripts have had `#` comments removed; the logic is unchanged and every file still compiles.
+- The analysis scripts in `code/` have had `#` comments removed; the model code in `main.py`, `run_ablation.py` and `mcae/` retains its author comments.
 - No model weights (`*.pth`, `*.joblib`) and no raw acquisition files are included.
 - Files are renamed by function for readability; the `treatment` column of `MANIFEST.csv` records how each file was produced.
 
 ## Environment
 
-Python 3.10 with `numpy`, `pandas`, `scikit-learn`, `matplotlib` and `openpyxl`. Each script runs standalone; `figure_style.py` must sit in the same directory as the plotting script.
+Python 3.10+ with `torch`, `numpy`, `pandas`, `scikit-learn`, `scipy`, `matplotlib`, `joblib`, `tqdm` and `openpyxl`; install with `python -m pip install -r requirements.txt`. PyTorch may use CUDA when available. The aggregate analysis scripts run standalone; `figure_style.py` must sit in the same directory as the plotting script.
 
-## Reproduction order
+## Aggregate analysis reproduction
 
 1. `data/evaluation_protocol_by_fold.csv` gives the fold assignment.
 2. `audit_window_scores.py` re-checks the window decisions (requires the per-window score files, available on request).
@@ -54,9 +88,9 @@ Python 3.10 with `numpy`, `pandas`, `scikit-learn`, `matplotlib` and `openpyxl`.
 4. `fold_dropout_sensitivity.py` and `physics_false_positive_probe.py` re-check the robustness of the conclusions.
 5. `plot_recall60_curves.py` reproduces the curves in Fig. 4j–4l.
 
-## Not included
+## Data and code availability
 
-Raw charge–discharge, expansion-force and DEIS records, per-window time series, and model weights are not released because of size and data-agreement constraints; they are available from the corresponding author on reasonable request, subject to the data-sharing agreements of the participating institutions. CT and ultrasonic transmission data of the external thermal-abuse tests were acquired by a collaborating institution and are subject to a cooperation agreement.
+Aggregate data are public in `data/` and `Source_Data.xlsx`. Raw charge–discharge, expansion-force and DEIS records, per-window time series, and model weights are controlled by the College of Systems Engineering, National University of Defense Technology; they are available from the corresponding author upon reasonable request and are subject to institutional data-sharing agreements. CT and ultrasonic transmission data of the external thermal-abuse tests were acquired under a cooperation agreement and are controlled under the same conditions.
 
 ## License and citation
 
